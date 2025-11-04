@@ -30,11 +30,9 @@ app.use(errorHandler);
 
 const port = process.env.PORT ? Number(process.env.PORT) : 4000;
 app.listen(port, () => {
-  // eslint-disable-next-line no-console
   console.log(`Backend listening on http://localhost:${port}`);
 });
 
-// optional: start scheduled job if enabled
 if (process.env.ENABLE_SCHEDULER === 'true') {
   startScheduler(prisma);
 }

@@ -20,10 +20,8 @@ async function main() {
         },
       });
     } catch {
-      // ignore
     }
   }
-  // eslint-disable-next-line no-console
   console.log('Seed completed');
 }
 

@@ -25,7 +25,6 @@ export default function PriceChart({ product, history }: PriceChartProps) {
     <div className="md:col-span-3 card p-6">
       <h2 className="text-2xl font-bold mb-6">Price Trend</h2>
       <div className="space-y-6">
-        {/* Product Header */}
         <div className="flex gap-6 items-start">
           {product.imageUrl ? (
             <img
@@ -70,7 +69,6 @@ export default function PriceChart({ product, history }: PriceChartProps) {
           </div>
         </div>
 
-        {/* Price Stats */}
         {history.length > 0 && (
           <div className="grid grid-cols-3 gap-4">
             <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-lg p-4 border border-indigo-200 dark:border-indigo-800">
@@ -97,7 +95,6 @@ export default function PriceChart({ product, history }: PriceChartProps) {
           </div>
         )}
 
-        {/* Chart */}
         {history.length < 2 ? (
           <div className="h-96 grid place-items-center border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900/50">
             <div className="text-center">
