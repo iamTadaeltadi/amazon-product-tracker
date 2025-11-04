@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Product {
+  id            String           @id @default(uuid())
+  asin          String?          @unique
+  url           String           @unique
+  title         String
+  imageUrl      String?
+  seller        String?
+  category      String?
+  rating        Float?
+  reviewsCount  Int?
+  availability  String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  priceHistory  ProductPrice[]
+}
+
+model ProductPrice {
+  id         String   @id @default(uuid())
+  productId  String
+  price      Decimal
+  currency   String   @default("USD")
+  capturedAt DateTime @default(now())
+
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, capturedAt])
+}
+
+
